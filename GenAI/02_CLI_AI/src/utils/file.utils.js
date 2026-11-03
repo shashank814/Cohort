@@ -2,7 +2,7 @@ import fs from "fs/promises"
 import { CONFIG_DIR, HOME_DIR } from "./constant.js"
 import path from "path"
 import axios from "axios"
-import { error } from "console"
+
 
 /**
  * Return the content of the settings file ( create if it doesn't exist )
@@ -43,10 +43,13 @@ export async function getSettingsFile() {
  * Save API key to the settings file
  */
 export async function saveApiKey(apiKey) {
+    // Creates the complete path to settings.json.
     const settingsFilePath = path.join(CONFIG_DIR, "settings.json")
 
     const settingsContent = await getSettingsFile()
 
+
+    // Update settings file with previous data and apiKey
     await fs.writeFile(settingsFilePath, JSON.stringify({
         ...settingsContent,
         apiKey
@@ -69,6 +72,7 @@ export async function getApiKey() {
     }
 
     try {
+        // listing different models
         const response = await axios.get("https://api.groq.com/openai/v1/models", {
             headers: {
                 "Authorization": `Bearer ${apiKey}`
