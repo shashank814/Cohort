@@ -5,7 +5,7 @@ import fs from "fs/promises"
 /**
  * create or update multiple files at once (create one if not existed)
  */
-export const upsertFilesTool = tool(
+export const upsertFiles = tool(
     async function({ files }) {
         await Promise.all(files.map(async file => {
             return await fs.writeFile(file.path, file.content)
@@ -23,3 +23,5 @@ export const upsertFilesTool = tool(
       })
     }
 )
+
+
