@@ -9,10 +9,8 @@ const parser = new PDFParse({
     data: await fs.readFile("./story.pdf")
 })
 
-
 // Extarct all the text from pdf file
 const text = (await parser.getText({pageJoiner:""})).text
-
 
 const textSplitter = new RecursiveCharacterTextSplitter({
     chunkSize: 500,
@@ -23,17 +21,14 @@ const textSplitter = new RecursiveCharacterTextSplitter({
 // Split the text into chunks
 const chunks = await textSplitter.splitText(text)
 
-
 // Initialize embedding model
 const embeddings = new CohereEmbeddings({
     model: "embed-v5.0-fast",
     apiKey: process.env.COHERE_API_KEY
 })
 
-
 const vectors = await embeddings.embedDocuments(chunks)
 // console.log(vectors);
-
 
 
 // Initialize pinecode client
