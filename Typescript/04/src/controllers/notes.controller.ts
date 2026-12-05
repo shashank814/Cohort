@@ -1,0 +1,15 @@
+import { Request, Response } from "express"
+import type { Note } from "../types/note.types.js"
+import NoteDao from "../dao/note.dao.js"
+import sendResponse from "../utils/response.utils.js"
+
+export async function createNote(req: Request<{}, {}, Note>, res: Response) {
+     
+    const { title, content } = req.body
+
+    const newNote = await NoteDao.createNote({ title, content })
+
+    sendResponse(res, 201, "Note created successfully", newNote)
+
+    return
+}
